@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SOS - Smoke-Free Journey</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      padding: 20px;
+      padding-bottom: 100px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    .header-emoji {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #f5576c;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .sos-button {
+      width: 100%;
+      padding: 30px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
+      transition: all 0.3s;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sos-button:active {
+      transform: scale(0.95);
+    }
+
+    .tip-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: none;
+      animation: slideUp 0.5s ease;
+      margin-bottom: 20px;
+    }
+
+    .tip-card.show {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tip-emoji {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .tip-title {
+      font-size: 1.5rem;
+      color: #7952B3;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .tip-content {
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .encouragement {
+      background: linear-gradient(135deg, #6FBC82 0%, #5da970 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(111, 188, 130, 0.3);
+    }
+
+    .new-tip-btn {
+      width: 100%;
+      padding: 18px;
+      background: white;
+      color: #7952B3;
+      border: 2px solid #7952B3;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .new-tip-btn:active {
+      transform: scale(0.98);
+      background: #f8f9fa;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #666;
+      font-size: 0.75rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .nav-item.active {
+      color: #f5576c;
+      background: #fff0f3;
+    }
+
+    .nav-icon {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 375px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+      
+      .sos-button {
+        font-size: 1.5rem;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="header-emoji">🆘</div>
+      <h1>ต้องการความช่วยเหลือ?</h1>
+      <p class="subtitle">เมื่อคุณรู้สึกอยากสูบบุหรี่<br>กดปุ่มด้านล่างเพื่อรับคำแนะนำ</p>
+    </div>
+
+    <button class="sos-button" onclick="showRandomTip()">
+      🆘 กดที่นี่ตอนนี้!
+    </button>
+
+    <div id="tipCard" class="tip-card">
+      <div class="tip-emoji" id="tipEmoji">💡</div>
+      <div class="tip-title" id="tipTitle">เทคนิค CBT</div>
+      <div class="tip-content" id="tipContent"></div>
+      
+      <div class="encouragement">
+        💪 คุณแข็งแกร่งกว่าที่คิด!<br>
+        ความอยากนี้จะผ่านไปภายใน 5-10 นาที
+      </div>
+
+      <button class="new-tip-btn" onclick="showRandomTip()">
+        🔄 ขอคำแนะนำอื่น
+      </button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+      <div class="nav-icon">🏠</div>
+      <div>หน้าหลัก</div>
+    </a>
+    <a href="sos.html" class="nav-item active">
+      <div class="nav-icon">🆘</div>
+      <div>SOS</div>
+    </a>
+    <a href="emotion.html" class="nav-item">
+      <div class="nav-icon">😊</div>
+      <div>บันทึกอารมณ์</div>
+    </a>
+    <a href="graph.html" class="nav-item">
+      <div class="nav-icon">📊</div>
+      <div>กราฟ</div>
+    </a>
+    <a href="community.html" class="nav-item">
+      <div class="nav-icon">👥</div>
+      <div>ชุมชน</div>
+    </a>
+  </div>
+
+  <script>
+    const CBT_TIPS = [
+      { emoji: '💧', title: 'ดื่มน้ำเย็น', content: 'ดื่มน้ำเย็นช้าๆ หรืออมน้ำแข็ง จะช่วยลดความอยากสูบและทำให้ปากสดชื่น' },
+      { emoji: '🫁', title: 'หายใจลึกๆ', content: 'หายใจเข้าลึกๆ 5 ครั้ง นับ 1-4 ตอนหายใจเข้า กลั้น 2 วินาที แล้วหายใจออกช้าๆ' },
+      { emoji: '🚶', title: 'เดินเล่น 5 นาที', content: 'ลุกขึ้นเดินออกไปข้างนอก เปลี่ยนสภาพแวดล้อมจะช่วยให้ความคิดเปลี่ยนไป' },
+      { emoji: '📱', title: 'โทรหาเพื่อน', content: 'คุยกับคนที่เข้าใจคุณ หรือคนที่กำลังเลิกบุหรี่ด้วยกัน พูดคุยจะช่วยได้มาก' },
+      { emoji: '🍎', title: 'กินผลไม้หรือผัก', content: 'แครอท แอปเปิ้ล หรือแตงกวา ช่วยให้ปากไม่ว่างและได้สุขภาพดี' },
+      { emoji: '🎵', title: 'ฟังเพลงโปรด', content: 'เปิดเพลงที่ชอบดังๆ ร้องตาม หรือเต้นไปด้วย ความสนุกจะทำให้ลืมความอยากสูบ' },
+      { emoji: '✋', title: 'นวดมือและข้อมือ', content: 'นวดฝ่ามือ ข้อมือ และนิ้วมือ จะช่วยผ่อนคลายและเบี่ยงเบนความสนใจ' },
+      { emoji: '🧘', title: 'นั่งสมาธิ 3 นาที', content: 'หลับตา มีสติกับลมหายใจ ปล่อยวางความคิด สงบใจ' },
+      { emoji: '🚿', title: 'อาบน้ำเย็น', content: 'อาบน้ำเย็นสั้นๆ จะช่วยกระชุ่มกระชวยและลดความเครียด' },
+      { emoji: '📝', title: 'เขียนบันทึก', content: 'เขียนความรู้สึกตอนนี้ลงกระดาษ ว่าทำไมอยากสูบ และทำไมต้องเลิก' },
+      { emoji: '🎮', title: 'เล่นเกมมือถือ', content: 'เล่นเกมง่ายๆ 5 นาที เพื่อเบี่ยงเบนสมองไปที่อื่น' },
+      { emoji: '☕', title: 'ชงชาหรือกาแฟ', content: 'ชงเครื่องดื่มร้อนดื่มช้าๆ ให้มือและปากมีกิจกรรม' },
+      { emoji: '🧩', title: 'ทำกิจกรรมด้วยมือ', content: 'ต่อจิ๊กซอว์ วาดรูป หรือบีบลูกบอลคลายเครียด' },
+      { emoji: '😤', title: 'ออกกำลังกาย', content: 'วิดพื้น ลุกนั่ง หรือยืดเหยียด 10 ครั้ง จะช่วยคลายเครียดได้ดี' },
+      { emoji: '🍬', title: 'อมลูกอม', content: 'อมลูกอมไม่มีน้ำตาล หรือหมากฝรั่ง ช่วยให้ปากไม่ว่าง' },
+      { emoji: '💭', title: 'นึกถึงเป้าหมาย', content: 'นึกภาพตัวเองที่แข็งแรง มีสุขภาพดี และภูมิใจที่เลิกบุหรี่สำเร็จ' },
+      { emoji: '⏰', title: 'รอ 10 นาที', content: 'บอกตัวเองว่า "รออีก 10 นาที" ความอยากจะค่อยๆ หายไป' },
+      { emoji: '🎯', title: 'ทบทวนเหตุผล', content: 'อ่านเหตุผลที่คุณเลิกบุหรี่อีกครั้ง เพื่อครอบครัว สุขภาพ และเงิน' },
+    ];
+
+    function showRandomTip() {
+      const randomTip = CBT_TIPS[Math.floor(Math.random() * CBT_TIPS.length)];
+      
+      document.getElementById('tipEmoji').textContent = randomTip.emoji;
+      document.getElementById('tipTitle').textContent = randomTip.title;
+      document.getElementById('tipContent').textContent = randomTip.content;
+      
+      const tipCard = document.getElementById('tipCard');
+      tipCard.classList.remove('show');
+      
+      // Trigger reflow
+      void tipCard.offsetWidth;
+      
+      tipCard.classList.add('show');
+      
+      // Scroll to tip
+      setTimeout(() => {
+        tipCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  </script>
+</body>
+</html>

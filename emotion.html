@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>บันทึกอารมณ์ - Smoke-Free Journey</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      min-height: 100vh;
+      padding: 20px;
+      padding-bottom: 100px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    .header-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #7952B3;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .form-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .emoji-scale {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .emoji-option {
+      flex: 1;
+      padding: 15px 5px;
+      background: #f8f9fa;
+      border: 3px solid #e0e0e0;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 2rem;
+    }
+
+    .emoji-option:active {
+      transform: scale(0.95);
+    }
+
+    .emoji-option.selected {
+      background: #e8f5e9;
+      border-color: #6FBC82;
+      transform: scale(1.05);
+    }
+
+    .emoji-option.selected.mood {
+      background: #fff3e0;
+      border-color: #ff9800;
+    }
+
+    .emoji-label {
+      display: block;
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 100px;
+      transition: all 0.3s;
+      background: #f8f9fa;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #7952B3;
+      background: white;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7952B3 0%, #6441a5 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(121, 82, 179, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #1565C0;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+
+    .message.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #666;
+      font-size: 0.75rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .nav-item.active {
+      color: #7952B3;
+      background: #f3f0f9;
+    }
+
+    .nav-icon {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 375px) {
+      .emoji-option {
+        padding: 12px 3px;
+        font-size: 1.75rem;
+      }
+      
+      .form-card {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="header-emoji">😊</div>
+      <h1>บันทึกอารมณ์</h1>
+      <p class="subtitle">บอกเราว่าวันนี้คุณรู้สึกอย่างไร<br>ได้ <strong>+5 คะแนน</strong> ต่อครั้ง (วันละ 2 ครั้ง)</p>
+    </div>
+
+    <div class="form-card">
+      <form id="emotionForm">
+        <!-- Mood Section -->
+        <div class="form-section">
+          <label class="section-label">อารมณ์วันนี้เป็นอย่างไร?</label>
+          <div class="emoji-scale" id="moodScale">
+            <div class="emoji-option mood" data-value="1">
+              😢
+              <span class="emoji-label">แย่มาก</span>
+            </div>
+            <div class="emoji-option mood" data-value="2">
+              😟
+              <span class="emoji-label">ไม่ดี</span>
+            </div>
+            <div class="emoji-option mood" data-value="3">
+              😐
+              <span class="emoji-label">ปกติ</span>
+            </div>
+            <div class="emoji-option mood" data-value="4">
+              🙂
+              <span class="emoji-label">ดี</span>
+            </div>
+            <div class="emoji-option mood" data-value="5">
+              😄
+              <span class="emoji-label">ดีมาก</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Craving Section -->
+        <div class="form-section">
+          <label class="section-label">ความอยากสูบบุหรี่</label>
+          <div class="emoji-scale" id="cravingScale">
+            <div class="emoji-option" data-value="1">
+              😌
+              <span class="emoji-label">ไม่มีเลย</span>
+            </div>
+            <div class="emoji-option" data-value="2">
+              🙂
+              <span class="emoji-label">น้อย</span>
+            </div>
+            <div class="emoji-option" data-value="3">
+              😐
+              <span class="emoji-label">ปานกลาง</span>
+            </div>
+            <div class="emoji-option" data-value="4">
+              😣
+              <span class="emoji-label">มาก</span>
+            </div>
+            <div class="emoji-option" data-value="5">
+              😫
+              <span class="emoji-label">มากที่สุด</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note Section -->
+        <div class="form-section">
+          <label class="section-label">บันทึกเพิ่มเติม (ถ้ามี)</label>
+          <textarea id="noteText" placeholder="เช่น วันนี้เจอเพื่อนที่สูบบุหรี่ เลยรู้สึกอยากสูบบ้าง..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          บันทึกอารมณ์ 📝
+        </button>
+
+        <div id="messageBox" class="message"></div>
+
+        <div class="info-box">
+          💡 <strong>เคล็ดลับ:</strong> การบันทึกอารมณ์จะช่วยให้คุณเข้าใจตัวเองมากขึ้น และรู้ว่าเวลาไหนที่ต้องการความช่วยเหลือ
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+      <div class="nav-icon">🏠</div>
+      <div>หน้าหลัก</div>
+    </a>
+    <a href="sos.html" class="nav-item">
+      <div class="nav-icon">🆘</div>
+      <div>SOS</div>
+    </a>
+    <a href="emotion.html" class="nav-item active">
+      <div class="nav-icon">😊</div>
+      <div>บันทึกอารมณ์</div>
+    </a>
+    <a href="graph.html" class="nav-item">
+      <div class="nav-icon">📊</div>
+      <div>กราฟ</div>
+    </a>
+    <a href="community.html" class="nav-item">
+      <div class="nav-icon">👥</div>
+      <div>ชุมชน</div>
+    </a>
+  </div>
+
+  <script>
+    const BASE_API_URL = 'https://script.google.com/macros/s/AKfycbwP81-at6smkrcdUptnhWdYsYFh7iIKPmpakhujUzN1nyoh2NHvuF3sBn_uS-P9u2Zc/exec';
+
+    let selectedMood = null;
+    let selectedCraving = null;
+
+    // Mood selection
+    document.getElementById('moodScale').addEventListener('click', (e) => {
+      const option = e.target.closest('.emoji-option');
+      if (!option) return;
+
+      document.querySelectorAll('#moodScale .emoji-option').forEach(el => {
+        el.classList.remove('selected');
+      });
+      option.classList.add('selected');
+      selectedMood = parseInt(option.dataset.value);
+    });
+
+    // Craving selection
+    document.getElementById('cravingScale').addEventListener('click', (e) => {
+      const option = e.target.closest('.emoji-option');
+      if (!option) return;
+
+      document.querySelectorAll('#cravingScale .emoji-option').forEach(el => {
+        el.classList.remove('selected');
+      });
+      option.classList.add('selected');
+      selectedCraving = parseInt(option.dataset.value);
+    });
+
+    // Form submission
+    document.getElementById('emotionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const messageBox = document.getElementById('messageBox');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // Validation
+      if (!selectedMood || !selectedCraving) {
+        messageBox.className = 'message error';
+        messageBox.textContent = '⚠️ กรุณาเลือกอารมณ์และความอยากสูบ';
+        return;
+      }
+
+      // Get setup data
+      const setupJSON = localStorage.getItem('smokeFreeSetup');
+      if (!setupJSON) {
+        alert('⚠️ ไม่พบข้อมูล กรุณาตั้งค่าก่อน');
+        window.location.href = 'setup.html';
+        return;
+      }
+
+      const setupData = JSON.parse(setupJSON);
+      const note = document.getElementById('noteText').value.trim();
+
+      // Disable button
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังบันทึก...';
+      messageBox.style.display = 'none';
+
+      try {
+        const response = await fetch(BASE_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: setupData.patientId,
+            event: 'EMOTION',
+            payload: {
+              mood: selectedMood,
+              craving: selectedCraving,
+              note: note,
+              timestamp: new Date().toISOString()
+            }
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          messageBox.className = 'message success';
+          messageBox.textContent = '✅ บันทึกสำเร็จ! +5 คะแนน';
+
+          // Reset form
+          selectedMood = null;
+          selectedCraving = null;
+          document.querySelectorAll('.emoji-option').forEach(el => {
+            el.classList.remove('selected');
+          });
+          document.getElementById('noteText').value = '';
+
+          // Re-enable after 2 seconds
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'บันทึกอารมณ์ 📝';
+          }, 2000);
+        } else {
+          messageBox.className = 'message error';
+          messageBox.textContent = '⚠️ ' + result.message;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'บันทึกอารมณ์ 📝';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        messageBox.className = 'message error';
+        messageBox.textContent = '❌ เกิดข้อผิดพลาดในการเชื่อมต่อ';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'บันทึกอารมณ์ 📝';
+      }
+    });
+
+    // Check if user is set up
+    window.addEventListener('load', () => {
+      const setupJSON = localStorage.getItem('smokeFreeSetup');
+      if (!setupJSON) {
+        alert('⚠️ ไม่พบข้อมูล กรุณาตั้งค่าก่อน');
+        window.location.href = 'setup.html';
+      }
+    });
+  </script>
+</body>
+</html>

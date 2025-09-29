@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ตั้งค่าข้อมูล - Smoke-Free Journey</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #7952B3;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background: #f8f9fa;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #7952B3;
+      background: white;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7952B3 0%, #6441a5 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(121, 82, 179, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #666;
+    }
+
+    .id-input-wrapper {
+      display: flex;
+      gap: 10px;
+    }
+
+    .id-input-wrapper input {
+      flex: 1;
+    }
+
+    .btn-generate {
+      padding: 15px 20px;
+      background: #6FBC82;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .info-box {
+      background: #e8f4fd;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #1565C0;
+    }
+
+    .emoji {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 375px) {
+      .card {
+        padding: 25px 20px;
+      }
+      
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="emoji">🚭</div>
+      <h1>Smoke-Free Journey</h1>
+      <p class="subtitle">เริ่มต้นเส้นทางปลอดบุหรี่ของคุณ</p>
+
+      <form id="setupForm">
+        <div class="form-group">
+          <label>รหัสผู้ป่วย (Patient ID)</label>
+          <input type="text" id="patientId" placeholder="เช่น 001, 002, 003..." required maxlength="10">
+          <small style="color: #666; font-size: 0.85rem; margin-top: 5px; display: block;">
+            💡 รหัสนี้จะใช้ในการติดตามข้อมูลของคุณ
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>วันที่เริ่มเลิกบุหรี่</label>
+          <input type="date" id="quitDate" required>
+        </div>
+
+        <div class="form-group">
+          <label>จำนวนบุหรี่ที่สูบต่อวัน (มวน)</label>
+          <input type="number" id="cigarettesPerDay" placeholder="เช่น 10" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label>ราคาบุหรี่ต่อซอง (บาท)</label>
+          <input type="number" id="pricePerPack" placeholder="เช่น 85" min="1" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">เริ่มต้นเดินทาง 🚀</button>
+      </form>
+
+      <div class="info-box">
+        💡 <strong>เคล็ดลับ:</strong> ข้อมูลของคุณจะถูกเก็บไว้อย่างปลอดภัย และสามารถติดตามความคืบหน้าได้ทุกเมื่อ
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ตั้งค่า API URL ของคุณที่นี่
+    const BASE_API_URL = 'https://script.google.com/macros/s/AKfycbwP81-at6smkrcdUptnhWdYsYFh7iIKPmpakhujUzN1nyoh2NHvuF3sBn_uS-P9u2Zc/exec';
+
+    // Set default date to today
+    document.getElementById('quitDate').valueAsDate = new Date();
+
+    document.getElementById('setupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const patientId = document.getElementById('patientId').value.trim();
+      const quitDate = document.getElementById('quitDate').value;
+      const cigarettesPerDay = document.getElementById('cigarettesPerDay').value;
+      const pricePerPack = document.getElementById('pricePerPack').value;
+
+      if (!patientId || !quitDate || !cigarettesPerDay || !pricePerPack) {
+        alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+        return;
+      }
+
+      // Save to localStorage
+      const setupData = {
+        patientId,
+        quitDate,
+        cigarettesPerDay,
+        pricePerPack,
+        setupDate: new Date().toISOString()
+      };
+
+      localStorage.setItem('smokeFreeSetup', JSON.stringify(setupData));
+
+      // Send to Google Sheet
+      try {
+        const response = await fetch(BASE_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: patientId,
+            event: 'SETUP',
+            payload: {
+              quitDate,
+              cigarettesPerDay,
+              pricePerPack
+            }
+          })
+        });
+
+        const result = await response.json();
+        
+        if (result.success) {
+          alert('✅ บันทึกข้อมูลเรียบร้อย!');
+          window.location.href = 'dashboard.html';
+        } else {
+          alert('❌ เกิดข้อผิดพลาด: ' + result.message);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('⚠️ ไม่สามารถเชื่อมต่อได้ กรุณาตรวจสอบ BASE_API_URL');
+      }
+    });
+
+    // Check if already setup
+    window.addEventListener('load', () => {
+      const setupData = localStorage.getItem('smokeFreeSetup');
+      if (setupData) {
+        const data = JSON.parse(setupData);
+        if (confirm(`พบข้อมูลเดิม (ID: ${data.patientId})\nต้องการไปหน้า Dashboard?`)) {
+          window.location.href = 'dashboard.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
